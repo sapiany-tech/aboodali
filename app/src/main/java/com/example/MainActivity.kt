@@ -9,6 +9,8 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -66,6 +68,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -103,8 +106,10 @@ class MainActivity : ComponentActivity() {
       val isArabic = langCode == LanguagePreferences.LANG_AR
 
       CompositionLocalProvider(
-        LocalContext provides localizedCtx,
+        LocalResources provides localizedCtx.resources,
         LocalConfiguration provides localizedCtx.resources.configuration,
+        LocalActivityResultRegistryOwner provides this@MainActivity,
+        LocalOnBackPressedDispatcherOwner provides this@MainActivity,
       ) {
         NetworkModeTheme(isArabic = isArabic) {
           NetworkModeAppShell(
