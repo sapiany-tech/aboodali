@@ -1,0 +1,6 @@
+{
+  "name": "Network Mode",
+  "description": "Professional Android utility to switch preferred cellular network modes (2G/3G/4G/5G), open hidden radio testing menus, inspect real device hardware and SIM telemetry, and view developer details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
